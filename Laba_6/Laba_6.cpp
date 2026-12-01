@@ -52,12 +52,12 @@ int main() {
 
   double f[maxSize], g[maxSize];
 
-  cout << "elemetsInF:\n";
+  cout << "FcountElement:\n";
   if (!readArray(f, FcountElement)){
 	cout << "INVALID\n";
 	return 0;
   }
-  cout << "elemetsInG:\n";
+  cout << "GcountElement:\n";
   if (!readArray(g, GcountElement)) {
 	cout << "INVALID\n";
 	return 0;
@@ -66,8 +66,8 @@ int main() {
   FcountNonZeroElement = countNonZeroElements(f, FcountElement);
   GcountNonZeroElement = countNonZeroElements(g, GcountElement);
 
-  cout << "nonZeroElemInF = " << FcountNonZeroElement << "\n";
-  cout << "nonZeroElemInG = " << GcountNonZeroElement << "\n";
+  cout << "FcountNonZeroElement = " << FcountNonZeroElement << "\n"
+       << "GcountNonZeroElement = " << GcountNonZeroElement << "\n";
 
   return 0;
 }
