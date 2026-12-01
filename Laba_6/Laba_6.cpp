@@ -8,12 +8,11 @@
 
 using namespace std;
 
-int countNonZeroElements(double values[], int count) {
+int countNonZeroElements(double values[], int countElement) {
 
-  int result;
-  result = 0;
+  int result = 0;
 
-  for (int elementIndex = 0; elementIndex < count; ++elementIndex) {
+  for (int elementIndex = 0; elementIndex < countElement; ++elementIndex) {
 	if (values[elementIndex] != 0.0) {
 	  result += 1;
 	}
@@ -22,8 +21,8 @@ int countNonZeroElements(double values[], int count) {
   return result;
 }
 
-bool readArray(double values[], int count) {
-  for (int elementIndex = 0; elementIndex < count; ++elementIndex) {
+bool readArray(double values[], int countElement) {
+  for (int elementIndex = 0; elementIndex < countElement; ++elementIndex) {
 
 	if (!(cin >> values[elementIndex])) {
 	  return false;
@@ -37,17 +36,16 @@ bool readArray(double values[], int count) {
 }
 
 int main() {
-  int nonZeroElemInF, nonZeroElemInG;
-  int countElInF, countElInG;
+  int FcountNonZeroElement, GcountNonZeroElement, FcountElement, GcountElement;
   constexpr int maxSize = 100;
 
-  cout << "countElInF = ";
-  cin >> countElInF;
+  cout << "FcountElement = ";
+  cin >> FcountElement;
 
-  cout << "countElInG = ";
-  cin >> countElInG;
+  cout << "GcountElement = ";
+  cin >> GcountElement;
 
-  if (countElInF < 1 || countElInF > maxSize || countElInG > maxSize) {
+  if (FcountElement < 1 || FcountElement > maxSize || GcountElement > maxSize) {
 	cout << "INVALID\n";
 	return 0;
   }
@@ -55,21 +53,21 @@ int main() {
   double f[maxSize], g[maxSize];
 
   cout << "elemetsInF:\n";
-  if (!readArray(f, countElInF)){
+  if (!readArray(f, FcountElement)){
 	cout << "INVALID\n";
 	return 0;
   }
   cout << "elemetsInG:\n";
-  if (!readArray(g, countElInG)) {
+  if (!readArray(g, GcountElement)) {
 	cout << "INVALID\n";
 	return 0;
   }
 
-  nonZeroElemInF = countNonZeroElements(f, countElInF);
-  nonZeroElemInG = countNonZeroElements(g, countElInG);
+  FcountNonZeroElement = countNonZeroElements(f, FcountElement);
+  GcountNonZeroElement = countNonZeroElements(g, GcountElement);
 
-  cout << "nonZeroElemInF = " << nonZeroElemInF << "\n";
-  cout << "nonZeroElemInG = " << nonZeroElemInG << "\n";
+  cout << "nonZeroElemInF = " << FcountNonZeroElement << "\n";
+  cout << "nonZeroElemInG = " << GcountNonZeroElement << "\n";
 
   return 0;
 }
